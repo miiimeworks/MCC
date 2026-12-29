@@ -120,7 +120,7 @@ Command-line arguments / 실행 인수
       ├─ MIIIMEContactsheetCreator.log  	# Runtime log / 로그 파일 (LogLevel 1~4 일 때 생성)
       ├─ App/
       │   └─ ffmpeg/                		# ffmpeg.exe / 프로그램 폴더
-      └─ Set/                       			# Original .ini (optional) / 원본 설정 파일 (선택)
+      └─ Set/                       			# Original.ini (optional) / 원본 설정 파일 (선택)
 
 ______________________________________________________________________________________________________________________
 
