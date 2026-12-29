@@ -174,12 +174,18 @@ MIIIMEContactsheetCreator/
 
 ## 🛡️ Security & Anti-virus Info
 
-> VirusTotal results will be updated for the new build. (2026-12-29)  
-> 새 빌드 기준의 VirusTotal 결과는 갱신 예정임.
+### [✅ VirusTotal Analysis Report](https://www.virustotal.com/gui/file/ee50dd361e37afa977f4c01199baa4b2482e4f9d6816285440b9442eed30bcad?nocache=1)
 
-> This program was created with AutoIt. Some antivirus programs may incorrectly detect it as a virus.  
-> 본 프로그램은 AutoIt으로 제작되었습니다. 일부 백신이 바이러스로 오진할 수 있습니다.
+| Status             | Details                                                                        |
+|:------------------ |:------------------------------------------------------------------------------ |
+| **Major Vendors**  | **Clean** (Passed by AhnLab V3, Kaspersky, Microsoft, Avast, ESET, etc.)       |
+| **Detection Rate** | **7 / 68** (Mostly Heuristic/Generic/Trojan-type flags)                        |
+| **Integrity**      | Private project; verified via hashes and VT results. 						  |
 
+> This Program was created with AutoIt. Some antivirus programs may incorrectly detect it as a virus.  
+> 본 프로그램은 AutoIt으로 제작되었습니다. 일부 백신이 바이러스로 오진 할 수 있습니다. 
+
+**File Checksum (SHA-256) :** `ee50dd361e37afa977f4c01199baa4b2482e4f9d6816285440b9442eed30bcad`  
 **Archive Password (False-positive prevention) :** `miiime.com`  
 
 ---
