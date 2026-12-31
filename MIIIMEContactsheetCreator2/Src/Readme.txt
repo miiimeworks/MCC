@@ -19,6 +19,7 @@ Suitable for short video clips of 10 seconds or less.
    - Saves as JPG, PNG, or both from a single run.
    - Sets the sheet width, background color, and whether the first snapshot is the first frame.
    - Optional timestamp on each cell (00:00:01.25; font, size, color, alignment, shadow / outline).
+   - Optionally saves each snapshot at the original video size (name_01.jpg ...).
    - Header and info text are not supported.
 
   [콘택트 시트]
@@ -26,17 +27,28 @@ Suitable for short video clips of 10 seconds or less.
    - JPG, PNG, 또는 한 번의 실행으로 둘 다 저장 가능함.
    - 시트 너비, 배경색, 첫 그림을 첫 프레임으로 할지 설정 가능함.
    - 칸마다 타임스탬프(00:00:01.25) 표시를 선택 가능함 (글꼴, 크기, 색상, 정렬, 그림자 / 테두리).
+   - 각 장면을 영상 원본 크기의 개별 파일(이름_01.jpg ...)로도 저장할 수 있음.
    - 헤더, 정보 글자는 지원하지 않음.
 
 2. Batch Processing
-   - Drag and drop multiple movies, or use [Add Files], to process them in order.
+   - Drop multiple movies anywhere on the window, or use [Add Files], to process them in order.
    - Files that are not movies are ignored on drop and command line.
 
   [일괄 처리]
-   - 여러 동영상을 드래그 앤 드롭하거나 [Add Files]로 추가하면 차례로 처리함.
+   - 여러 동영상을 창 아무 곳에나 드롭하거나 [Add Files]로 추가하면 차례로 처리함.
    - 드롭 / 명령줄로 들어온 동영상이 아닌 파일은 무시함.
 
-3. Processing Modes
+3. Dir Watch
+   - [Watch] makes sheets for movies in the watch Dir that have no sheet yet, then keeps watching for new ones.
+   - A new movie is processed after its file is completely saved.
+   - Watch mode never overwrites sheets and shows no result message.
+
+  [Dir 감시]
+   - [Watch] 를 누르면 감시 Dir 에서 시트가 없는 영상을 처리하고, 이후 새 영상을 계속 감시함.
+   - 새 영상은 파일 저장이 끝난 뒤에 처리함.
+   - 감시 중에는 시트를 덮어쓰지 않고 결과 메시지 창을 띄우지 않음.
+
+4. Processing Modes
    - Snapshot times (length D, N cells): FirstFrame=0 -> (k + 0.5) x D / N,  FirstFrame=1 -> k x D / N.
    - Seek mode: jumps to each snapshot time and reads one frame only, so it is fast on long movies.
      Used when D >= SeekMinDuration and cells <= 36.
@@ -53,13 +65,17 @@ Suitable for short video clips of 10 seconds or less.
 [Usage]
 ========================================================================
 
-1. Drag movie files into the window, or click [Add Files].
+1. Drop movie files anywhere on the window, or click [Add Files].
 2. Click [Settings] to change options. (Disabled while processing)
+   The circle at the top right keeps the window always on top.
 3. The sheet is saved next to the movie as "name + OutputSuffix", or in SavePath if set.
+4. To watch a Dir, drop it on the window (or [Add Dir]) and click [Watch]. Click [Stop] to end.
 
-1. 동영상 파일을 창으로 드래그하거나 [Add Files]를 클릭함.
+1. 동영상 파일을 창 아무 곳에나 드롭하거나 [Add Files]를 클릭함.
 2. 옵션 변경은 [Settings]를 클릭함. (처리 중에는 비활성)
-3. 시트는 동영상과 같은 위치에 "이름 + OutputSuffix"로 저장함. SavePath 가 있으면 그 폴더에 저장함.
+   오른쪽 위 동그라미를 누르면 창을 항상 위에 둠.
+3. 시트는 동영상과 같은 위치에 "이름 + OutputSuffix"로 저장함. SavePath 가 있으면 그 Dir 에 저장함.
+4. Dir 감시는 Dir 을 창에 드롭(또는 [Add Dir])한 뒤 [Watch] 를 누름. [Stop] 으로 중지함.
 
 Command-line arguments / 실행 인수
    <files> : 	Movie files to process right after launch.
@@ -72,8 +88,8 @@ Command-line arguments / 실행 인수
 ========================================================================
 
 1. Setup
-   - Download [ffmpeg] and place ffmpeg.exe in the App/ffmpeg/ path. (ffprobe is not needed)
-   - [ffmpeg]를 다운받아 ffmpeg.exe 를 App/ffmpeg/ 경로에 배치함. (ffprobe 불필요)
+   - Download [ffmpeg] and place ffmpeg.exe in _MIIIMEBin/ffmpeg/bin/ (shared) or Bin/ffmpeg/bin/. (ffprobe is not needed)
+   - [ffmpeg]를 다운받아 ffmpeg.exe 를 _MIIIMEBin/ffmpeg/bin/(공용) 또는 Bin/ffmpeg/bin/ 에 배치함. (ffprobe 불필요)
 
 2. File Placement
    The .ini is used from the same directory as the executable.
@@ -89,13 +105,15 @@ Command-line arguments / 실행 인수
    LogLevel : 0=Off  1=DEBUG+(All)  2=INFO+  3=WARN+  4=ERROR only. Default: 0
 
    [General]
-   SavePath       : Save folder. Empty = same folder as the movie. Default: (empty)
+   SavePath       : Save Dir. Empty = same Dir as the movie. Default: (empty)
    OutputFormat   : jpg, png, or all (both). Default: jpg
    OutputSuffix   : Suffix after the movie name, without extension. Empty = same name as the movie. Default: (empty)
    JpgQuality     : 1-100 (higher = better quality). Default: 90
    PngCompression : 0-9 (higher = smaller file, slower). Default: 6
+   SaveSnapshot   : 1 = also save each snapshot at original size. Default: 0
    Overwrite      : 1 = overwrite, 0 = skip existing output. Default: 1
    ShowMessage    : 1 = show result message after processing. Default: 1
+   AlwaysOnTop    : 1 = keep the main window on top. Default: 0
 
    [Layout]
    Columns    : Number of columns (1-20). Default: 4
@@ -105,6 +123,17 @@ Command-line arguments / 실행 인수
    BgColor    : Background color RRGGBB. Empty = 000000. Default: (empty)
    TimeStamp  : font.ttf|size|color|align(l/c/r)|effect(s/o). Empty = off. Default: (empty)
                 e.g. consola.ttf|28|FFFFFF|r|s
+
+   [Watch]
+   Dir    : Dir to watch. Default: (empty)
+   Ext    : Movie extensions, comma separated. Default: mp4
+   SubDir : 1 = include sub Dirs. Default: 1
+   Suffix : Sheet suffix used by watch mode. Empty = same name as the movie. Default: (empty)
+
+   [Directories]
+   _MIIIMEEnvDir : ..\_MIIIME\_MIIIMEEnv|_MIIIME\_MIIIMEEnv|..\_MIIIMEEnv|..\..\_MIIIMEEnv
+   _MIIIMEBinDir : ..\_MIIIME\_MIIIMEBin|_MIIIME\_MIIIMEBin|..\_MIIIMEBin|..\..\_MIIIMEBin
+   FfmpegPath    : Folder of ffmpeg.exe. Falls back to Bin\ffmpeg\bin. Default: {_MIIIMEBin}\ffmpeg\bin
 
    [Advanced]
    LogRotationSize : Maximum log size in bytes. Rotates to .log.old when exceeded. Default: 5242880
@@ -118,8 +147,8 @@ Command-line arguments / 실행 인수
       ├─ MIIIMEContactsheetCreator.exe  	# Executable / 실행 파일
       ├─ MIIIMEContactsheetCreator.ini  	# Configuration file / 설정 파일
       ├─ MIIIMEContactsheetCreator.log  	# Runtime log / 로그 파일 (LogLevel 1~4 일 때 생성)
-      ├─ App/
-      │   └─ ffmpeg/                		# ffmpeg.exe / 프로그램 폴더
+      ├─ Bin/
+      │   └─ ffmpeg/bin/            		# ffmpeg.exe / 프로그램 폴더
       └─ Set/                       			# Original.ini (optional) / 원본 설정 파일 (선택)
 
 ______________________________________________________________________________________________________________________
@@ -139,4 +168,4 @@ This is a private project. No technical support is provided.
 Developer	: MIIIME 
 Website		: https://www.miiime.com 
 GitHub		: @miiimeworks 
-Update		: 2026.12.29
+Update		: 2026.12.31
